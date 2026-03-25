@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Array Operations</title>
+</head>
+<body>
+
+<p>Current values: <span id="span"></span></p>
+
+<button onclick="removeLast()">pop</button>
+<button onclick="addFirst()">push</button>
+<button onclick="removeFirst()">shift</button>
+<button onclick="addStart()">unshift</button>
+
+<div>
+    <p id="output"></p>
+</div>
+
+<script>
+let fruits = ["apple", "banana", "orange"];
+
+// display array
+function displayArray() {
+    document.getElementById("span").textContent = fruits.join(", ");
+}
+
+// show operation result
+function show(text) {
+    document.getElementById("output").innerText = text;
+}
+
+// pop
+function removeLast() {
+    let removed = fruits.pop();
+    show(`pop: ${removed}`);
+    displayArray();
+}
+
+// push
+function addFirst() {
+    fruits.push("mango");
+    show(`push: mango added`);
+    displayArray();
+}
+
+// shift
+function removeFirst() {
+    let removed = fruits.shift();
+    show(`shift: ${removed}`);
+    displayArray();
+}
+
+// unshift
+function addStart() {
+    fruits.unshift("grape");
+    show(`unshift: grape added`);
+    displayArray();
+}
+
+// initial display
+displayArray();
+</script>
+
+</body>
+</html>
